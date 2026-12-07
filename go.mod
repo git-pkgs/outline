@@ -9,4 +9,4 @@ require (
 	github.com/odvcencio/gotreesitter v0.58.0
 )
 
-require github.com/git-pkgs/gitignore v1.3.0
+require github.com/git-pkgs/gitignore v1.4.0
