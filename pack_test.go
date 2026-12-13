@@ -151,6 +151,28 @@ func TestPackMaxFiles(t *testing.T) {
 	}
 }
 
+func TestPackMaxFileSizeBoundary(t *testing.T) {
+	const limit = 64
+	root := t.TempDir()
+	writeFile(t, root, "at.txt", strings.Repeat("x", limit))
+	writeFile(t, root, "over.txt", strings.Repeat("x", limit+1))
+
+	r, err := Pack(root, Options{MaxFileSize: limit})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := fileMap(r)
+
+	at := files["at.txt"]
+	if at.Skipped != "" || at.Content != strings.Repeat("x", limit) {
+		t.Errorf("file at the limit should be included: skipped=%q content=%q", at.Skipped, at.Content)
+	}
+	over := files["over.txt"]
+	if over.Skipped != "too-large" || over.Content != "" {
+		t.Errorf("file over the limit should be omitted: skipped=%q content=%q", over.Skipped, over.Content)
+	}
+}
+
 func TestPackUserIgnore(t *testing.T) {
 	root := t.TempDir()
 	writeFile(t, root, "keep.go", "package main")
