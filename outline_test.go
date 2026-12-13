@@ -51,6 +51,16 @@ func main() {
 }
 `
 
+func TestOutlineGoExactOutput(t *testing.T) {
+	got, ok := Outline([]byte("package main\n\n// f does things\nfunc f() {\n\tprintln(1)\n}\n"), "x.go")
+	if !ok {
+		t.Fatal("go not supported")
+	}
+	if want := "package main\n" + Separator + "\n// f does things\nfunc f() {"; got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func TestOutlineGo(t *testing.T) {
 	got, ok := Outline([]byte(goFixture), "sample.go")
 	if !ok {

@@ -2,9 +2,10 @@ package outline
 
 import (
 	"bytes"
+	"cmp"
 	"embed"
 	"fmt"
-	"sort"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -256,23 +257,28 @@ func outlineSource(src []byte, filename string, collectSymbols bool) (string, []
 		return "", symbols, true
 	}
 
-	sort.Slice(chunks, func(i, j int) bool {
-		if chunks[i].startRow != chunks[j].startRow {
-			return chunks[i].startRow < chunks[j].startRow
-		}
-		return chunks[i].endRow < chunks[j].endRow
+	slices.SortFunc(chunks, func(a, b chunk) int {
+		return cmp.Or(cmp.Compare(a.startRow, b.startRow), cmp.Compare(a.endRow, b.endRow))
 	})
 
 	merged := merge(dedup(chunks))
 
+	// Grow from trimmed bounds: untrimmed sizes retain megabytes on padded input.
+	size := len("\n"+Separator+"\n") * (len(merged) - 1)
+	for i := range merged {
+		c := &merged[i]
+		c.endOff = c.startOff + len(bytes.TrimRight(src[c.startOff:c.endOff], " \t\n"))
+		size += c.endOff - c.startOff
+	}
 	var b strings.Builder
+	b.Grow(size)
 	for i, c := range merged {
 		if i > 0 {
 			b.WriteByte('\n')
 			b.WriteString(Separator)
 			b.WriteByte('\n')
 		}
-		b.Write(bytes.TrimRight(src[c.startOff:c.endOff], " \t\n"))
+		b.Write(src[c.startOff:c.endOff])
 	}
 	return b.String(), symbols, true
 }
