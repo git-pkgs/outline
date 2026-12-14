@@ -76,16 +76,27 @@ func importsFor(src []byte, l *lang, root *ts.Node) ([]Import, bool) {
 
 func pythonImports(src []byte, language *ts.Language, root *ts.Node) []Import {
 	var imports []Import
-	walkNamed(root, func(node *ts.Node) {
+	// Import statements cannot nest, so their subtrees need no walk.
+	var walk func(node *ts.Node)
+	walk = func(node *ts.Node) {
+		if node == nil {
+			return
+		}
 		switch node.Type(language) {
 		case importStatement:
 			imports = append(imports, pythonModuleImports(src, language, node)...)
+			return
 		case "import_from_statement", "future_import_statement":
 			if imported, ok := pythonFromImport(src, language, node); ok {
 				imports = append(imports, imported)
 			}
+			return
 		}
-	})
+		for i := range node.NamedChildCount() {
+			walk(node.NamedChild(i))
+		}
+	}
+	walk(root)
 	return imports
 }
 
