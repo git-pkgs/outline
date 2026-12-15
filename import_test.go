@@ -73,6 +73,7 @@ const Receiver = require("dep").Server;
 const direct = require("dep2");
 require("dep3");
 const wrapped = consume(require("dep4"));
+require("dep5").Member;
 `)
 	want := []Import{
 		{Module: "ws", Kind: ImportDefault, Names: []Name{{Alias: "ws"}}, Line: 1},
@@ -100,6 +101,7 @@ const wrapped = consume(require("dep4"));
 		{Module: "dep2", Kind: ImportModule, Names: []Name{{Alias: "direct"}}, Line: 7},
 		{Module: "dep3", Kind: ImportSideEffect, Line: 8},
 		{Module: "dep4", Kind: ImportSideEffect, Line: 9},
+		{Module: "dep5", Kind: ImportNamed, Names: []Name{{Name: "Member"}}, Line: 10},
 	}
 
 	got, ok := Imports(src, "app.js")
