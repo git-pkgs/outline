@@ -27,3 +27,8 @@
       (identifier_pattern
         (long_identifier_or_op
           (identifier) @symbol.name))))) @symbol.var
+(declaration_expression
+  (function_or_value_defn
+    (function_declaration_left
+      .
+      (identifier) @symbol.name))) @symbol.func

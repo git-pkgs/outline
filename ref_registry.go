@@ -170,10 +170,22 @@ func ocamlRefs(src []byte, language *ts.Language, root *ts.Node, wanted map[stri
 	return refs
 }
 
+// A dotted callee parses as a type node rather than a property_expression.
+func isDMemberAccess(node *ts.Node, language *ts.Language) bool {
+	switch node.Type(language) {
+	case "property_expression":
+		return true
+	case "type":
+		parent := node.Parent()
+		return parent != nil && parent.Type(language) == "call_expression"
+	}
+	return false
+}
+
 func dRefs(src []byte, language *ts.Language, root *ts.Node, wanted map[string]bool) []Ref {
 	var refs []Ref
 	walkNamed(root, func(node *ts.Node) {
-		if node.Type(language) != "property_expression" {
+		if !isDMemberAccess(node, language) {
 			return
 		}
 		value := node.Text(src)
