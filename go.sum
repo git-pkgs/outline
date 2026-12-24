@@ -1,5 +1,5 @@
-github.com/git-pkgs/gitignore v1.4.0 h1:7nSiAES9qzyeXB8P9a/cxhvDlmQPCYyN48tKGZSeC6M=
-github.com/git-pkgs/gitignore v1.4.0/go.mod h1:zleLGZ4PhQrUXrJSsVQWKoeEllEjJH49+DjyKpzIFPM=
+github.com/git-pkgs/gitignore v1.4.1 h1:BONfUEBnbOG98vTsuFqOjnwspOogP6mkqx6st6ud57o=
+github.com/git-pkgs/gitignore v1.4.1/go.mod h1:zleLGZ4PhQrUXrJSsVQWKoeEllEjJH49+DjyKpzIFPM=
 github.com/git-pkgs/magic v0.6.0 h1:fINPe67FEIaFRVlZzhOIDClMkm+gftBroBENa8bHSxQ=
 github.com/git-pkgs/magic v0.6.0/go.mod h1:SXOqcsNmbmpZjJZHEEWnwxprbsFvpwWgTAZrgXp4Jm4=
 github.com/odvcencio/gotreesitter v0.59.0 h1:dV+ToYtz58Kn6jnVko71TvwQeWPVIL9qnup2zA9axbU=
